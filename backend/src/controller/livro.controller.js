@@ -71,14 +71,14 @@ exports.ver_todos = async function (req, res) {
 };
 
 // retorna um livro por id
-exports.ver_id = async function (req, res) {
+exports.ver_nome = async function (req, res) {
 
   try {
-    const id = req.params.id;
+    const titulo_procurado = req.params.id;
   const livroProcurado = await db
-    .select(tabela_livro)
+    .select()
     .from(tabela_livro)
-    .where(eq(tabela_livro.id, id));
+    .where(eq(tabela_livro.titulo, titulo_procurado));
 
   if (!livroProcurado) {
     return res.status(404).json({ error: "O livro não existe!" });
@@ -95,8 +95,8 @@ exports.ver_id = async function (req, res) {
 
 // atualizar livro
 exports.atualizar = async function (req, res) {
-  const id = req.params.id;
-  const { status, titulo, id_User } = req.body;
+  const titulo_procurado = req.params.nome;
+  const { status, descricao, autor, editora } = req.body;
 
   if (!id || id == "") {
     return res.status(404).json({ message: "Erro, id invalido!" });
