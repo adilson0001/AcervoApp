@@ -1,0 +1,10 @@
+# estrutura de pastas
+
+```
+BIBLIOTECA/
+├──
+
+
+```
+
+└──
