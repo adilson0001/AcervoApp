@@ -1,8 +1,6 @@
 const express = require("express");
 const router = express.Router();
 const controller = require("../controller/livro.controller");
-const auth = require("../middlewares/auth");
-const auth_prof = require("../middlewares/auth.prof");
 
 // rota para cadastro de livros
 router.post("/",  controller.cadastrar);

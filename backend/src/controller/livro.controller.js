@@ -29,7 +29,7 @@ exports.cadastrar = async function (req, res) {
     const verificacao = await db.select().from(tabela_livro).where(eq(tabela_livro.titulo,titulo))
 
     if(verificacao.length>0){
-        res.status(400).json({error: "livro já cadastrado!"})
+       return res.status(400).json({error: "livro já cadastrado!"})
     }
 
     // cadastro do livro
@@ -52,23 +52,27 @@ exports.cadastrar = async function (req, res) {
 };
 
 // retorna todos os livros cadastrados
-exports.ver_todos = async function (req, res) {
-  try {
-      const livros = await db.select().from(tabela_livro);
+exports.ver_todos = async function(req,res){
 
-  if (livros.length == 0) {
-    res.status(200).json({ message: "Nenhum livro cadastrado ainda!" });
+  try{
+
+    const livros = await db
+      .select()
+      .from(tabela_livro);
+
+    return res.status(200).json(livros);
+
   }
 
-  return res.status(200).json(livros);
-  } catch (error) {
-    console.log("=====ERRO AO LISTAR LIVROS=====");
-    console.error(error);
-    console.error(error.message);
-    res.status(500).json({ message: "Erro ao listar os livros!" });
+  catch(error){
+
+    return res.status(500).json({
+      message:"Erro ao listar livros"
+    });
+
   }
 
-};
+}
 
 // retorna um livro por id
 exports.ver_nome = async function (req, res) {

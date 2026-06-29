@@ -1,4 +1,5 @@
 const {tabela_livro} = require('./livro');
+const {tabela_usuario} = require('./usuario');
 
 
 
